@@ -1,0 +1,16 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Create Post - Ladera Blog{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Create New Post</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="actions">
+        <button type="submit" class="btn">Create Post</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}

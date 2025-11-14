@@ -1,0 +1,15 @@
+{% extends 'app/base.html' %}
+
+{% block title %}{{ post.title }} - Ladera Blog{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="page-title">{{ post.title }}</h1>
+    <p>{{ post.content }}</p>
+    <div class="actions" style="margin-top: 2rem;">
+        <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+        <a href="{% url 'post_update' post.id %}" class="btn">Edit Post</a>
+        <a href="{% url 'post_delete' post.id %}" class="btn btn-danger">Delete Post</a>
+    </div>
+</div>
+{% endblock %}

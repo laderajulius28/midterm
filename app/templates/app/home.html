@@ -1,0 +1,29 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Home - Ladera Blog{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Latest Posts</h1>
+
+{% if posts %}
+    {% for post in posts %}
+    <div class="card">
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.content|truncatewords:30 }}</p>
+        <div class="actions">
+            <a href="{% url 'post_detail' post.id %}" class="btn">Read More</a>
+            <a href="{% url 'post_update' post.id %}" class="btn btn-secondary">Edit</a>
+            <a href="{% url 'post_delete' post.id %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p>No posts yet. <a href="{% url 'post_create' %}">Create your first post!</a></p>
+    </div>
+{% endif %}
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'post_create' %}" class="btn">Create New Post</a>
+</div>
+{% endblock %}
